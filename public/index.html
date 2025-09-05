@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="app-title">
+                <span class="title-icon">✓</span>
+                Personal Task Manager
+            </h1>
+            <p class="app-subtitle">Stay organized and productive</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Task Input Section -->
+            <section class="task-input-section">
+                <div class="input-container">
+                    <input 
+                        type="text" 
+                        id="taskInput" 
+                        class="task-input" 
+                        placeholder="What needs to be done?"
+                        maxlength="500"
+                        autocomplete="off"
+                    >
+                    <button id="addTaskBtn" class="add-task-btn" type="button">
+                        <span class="btn-text">Add Task</span>
+                        <span class="btn-icon">+</span>
+                    </button>
+                </div>
+                <div class="input-feedback" id="inputFeedback"></div>
+            </section>
+
+            <!-- Task Controls Section -->
+            <section class="task-controls" id="taskControls" style="display: none;">
+                <div class="controls-left">
+                    <span class="task-counter" id="taskCounter">0 tasks remaining</span>
+                </div>
+                <div class="controls-center">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All Tasks</button>
+                        <button class="filter-btn" data-filter="active">Active</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+                </div>
+                <div class="controls-right">
+                    <button id="toggleAllBtn" class="control-btn" title="Toggle all tasks">
+                        <span class="control-icon">↕</span>
+                    </button>
+                    <button id="clearCompletedBtn" class="control-btn" title="Clear completed tasks">
+                        <span class="control-icon">🗑</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Task List Section -->
+            <section class="task-list-section">
+                <div class="loading-indicator" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <span>Loading tasks...</span>
+                </div>
+                
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">📝</div>
+                    <h3>No tasks yet</h3>
+                    <p>Add your first task above to get started!</p>
+                </div>
+
+                <ul class="task-list" id="taskList" role="list"></ul>
+            </section>
+        </main>
+
+        <!-- Toast Notifications -->
+        <div class="toast-container" id="toastContainer"></div>
+
+        <!-- Edit Modal -->
+        <div class="modal-overlay" id="editModal" style="display: none;">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Edit Task</h3>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <textarea 
+                        id="editTaskInput" 
+                        class="edit-input" 
+                        placeholder="Edit your task..."
+                        maxlength="500"
+                        rows="3"
+                    ></textarea>
+                    <div class="character-count">
+                        <span id="charCount">0</span>/500
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="cancelEdit" class="btn btn-secondary">Cancel</button>
+                    <button id="saveEdit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Personal Task Manager. Built with ❤️</p>
+        <div class="footer-links">
+            <span class="keyboard-hint">Press Enter to add • Escape to cancel</span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
